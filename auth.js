@@ -61,6 +61,29 @@ accountButton.addEventListener("click", () => {
 });
 document.querySelector("#close-account").addEventListener("click", () => dialog.close());
 
+function linkErrorMessage(error) {
+  const code = error.code;
+  switch (code) {
+    case "email_address_not_authorized":
+      return "この宛先には送信できません。Supabaseのチームに登録しているメールアドレスでお試しください。";
+    case "over_email_send_rate_limit":
+    case "over_request_rate_limit":
+      return "送信回数の上限に達しました。時間をおいてからお試しください。";
+    case "email_address_invalid":
+      return "メールアドレスを確認して、もう一度入力してください。";
+    case "email_provider_disabled":
+      return "メールログインが無効です。Supabaseの認証設定でEmailを有効にしてください。";
+    case "signup_disabled":
+      return "新規登録が無効です。登録済みのアカウントでお試しください。";
+    default: {
+      if (error.status === 429) return "送信回数の上限に達しました。時間をおいてからお試しください。";
+      if (error.status === 0) return "ログインサービスに接続できませんでした。時間をおいてお試しください。";
+      const reference = /^[a-z][a-z0-9_]{0,63}$/.test(code ?? "") ? `（${code}）` : "";
+      return `リンクを送れませんでした。Supabaseの認証ログで送信結果を確認してください。${reference}`;
+    }
+  }
+}
+
 form.addEventListener("submit", async event => {
   event.preventDefault();
   sendButton.disabled = true;
@@ -72,7 +95,7 @@ form.addEventListener("submit", async event => {
       options: { emailRedirectTo: pageUrl.origin + pageUrl.pathname },
     });
     message.textContent = error
-      ? "リンクを送れませんでした。メールアドレスやメール送信設定を確認し、少し待ってからお試しください。"
+      ? linkErrorMessage(error)
       : "メールを確認してください。届いたリンクを、この操作をしたブラウザで開いてください。";
   } catch {
     message.textContent = "ログインサービスに接続できませんでした。時間をおいてお試しください。";
