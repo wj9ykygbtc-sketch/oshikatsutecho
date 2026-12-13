@@ -5,12 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fff8fc">
   <title>推し活手帳</title>
-  <link rel="stylesheet" href="./style.css?v=deco-2">
+  <link rel="stylesheet" href="./style.css?v=auth-1">
   <script type="module" src="./app.js?v=deco-2"></script>
+  <script type="module" src="./auth.js?v=auth-1"></script>
 </head>
 <body>
   <header class="top">
-    <div class="wrap brand"><span aria-hidden="true">♥</span> 推し活手帳</div>
+    <div class="wrap top-bar">
+      <div class="brand"><span aria-hidden="true">♥</span> 推し活手帳</div>
+      <button type="button" id="account-button" hidden>ログイン</button>
+    </div>
   </header>
 
   <main class="wrap">
@@ -68,6 +72,21 @@
     </section>
     <footer>記録はこのブラウザに保存されます。</footer>
   </main>
+
+  <dialog id="account-dialog" aria-labelledby="account-title">
+    <h2 id="account-title">メールでログイン</h2>
+    <p class="account-note">手帳と写真はこのブラウザに保存されます。</p>
+    <form id="login-form">
+      <label>メールアドレス<input type="email" name="email" autocomplete="email" inputmode="email" required></label>
+      <button class="primary" type="submit">ログインリンクを送る</button>
+    </form>
+    <p id="account-email" hidden></p>
+    <p id="account-message" role="status"></p>
+    <div class="actions">
+      <button type="button" id="close-account">閉じる</button>
+      <button type="button" id="sign-out" hidden>ログアウト</button>
+    </div>
+  </dialog>
 
   <dialog aria-labelledby="editor-title">
     <form id="editor">

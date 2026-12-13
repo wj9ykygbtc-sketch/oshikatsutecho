@@ -395,3 +395,22 @@ textarea { resize: vertical; }
   object-fit: contain;
   background: #fff8fc;
 }
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem;
+}
+
+#account-button { font-size: .85rem; color: var(--berry); }
+
+#account-dialog > * + * { margin-top: .85rem; }
+
+.account-note, #account-message {
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+#account-email { overflow-wrap: anywhere; }
+#account-message:empty { display: none; }
