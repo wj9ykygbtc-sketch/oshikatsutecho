@@ -109,7 +109,7 @@ function add(current, content) {
   const placement = records.length % 12;
   const item = {
     ...content,
-    id: crypto.randomUUID(),
+    id: crypto.getRandomValues(new Uint32Array(4)).join("-"),
     x: 12 + placement % 4 * 24,
     y: 15 + Math.floor(placement / 4) * 28,
   };

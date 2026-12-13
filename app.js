@@ -1,4 +1,4 @@
-import { showDecorationPage } from "./decorations.js";
+import { showDecorationPage } from "./decorations.js?v=deco-2";
 
 const pages = {
   profiles: { title: "推し一覧", add: "推しを登録", item: "推し", label: "名前", symbol: "♥", empty: "お気に入りの推しを登録しましょう。" },
