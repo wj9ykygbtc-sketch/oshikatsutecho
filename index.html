@@ -3,29 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f9f6ef">
+  <meta name="theme-color" content="#fff8fc">
   <title>推し活手帳</title>
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.js"></script>
 </head>
 <body>
   <header class="top">
-    <div class="wrap brand"><span aria-hidden="true">✿</span> 推し活手帳</div>
+    <div class="wrap brand"><span aria-hidden="true">♥</span> 推し活手帳</div>
   </header>
 
   <main class="wrap">
     <div class="hero">
-      <div>
-        <h1>推し活手帳</h1>
+      <div class="hero-copy">
+        <h1>推し活<span>手帳</span></h1>
         <p>会える日も、会えた日も。</p>
       </div>
-      <div class="flowers" aria-hidden="true">✿<span>✿</span></div>
+      <div class="hero-art" aria-hidden="true">
+        <img src="./oshi-stickers.webp" alt="" width="640" height="640">
+      </div>
     </div>
 
     <nav aria-label="手帳のページ">
-      <button type="button" data-page="profiles" aria-pressed="true">推し</button>
-      <button type="button" data-page="events" aria-pressed="false">予定</button>
-      <button type="button" data-page="memories" aria-pressed="false">思い出</button>
+      <button type="button" data-page="profiles" aria-pressed="true"><span aria-hidden="true">♥</span>推し</button>
+      <button type="button" data-page="events" aria-pressed="false"><span aria-hidden="true">✦</span>予定</button>
+      <button type="button" data-page="memories" aria-pressed="false"><span aria-hidden="true">✿</span>思い出</button>
     </nav>
 
     <section aria-labelledby="page-title">
@@ -34,6 +36,17 @@
         <button type="button" id="add" class="primary">＋ 推しを登録</button>
       </div>
       <p id="notice" role="status" hidden></p>
+      <section id="calendar" aria-labelledby="calendar-title" hidden>
+        <div class="calendar-heading">
+          <button type="button" id="previous-month" aria-label="前の月">‹</button>
+          <h3 id="calendar-title" aria-live="polite"></h3>
+          <button type="button" id="next-month" aria-label="次の月">›</button>
+        </div>
+        <div class="weekdays" aria-hidden="true">
+          <span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span><span>日</span>
+        </div>
+        <div id="calendar-days"></div>
+      </section>
       <div id="entries"></div>
     </section>
     <footer>記録はこのブラウザに保存されます。</footer>

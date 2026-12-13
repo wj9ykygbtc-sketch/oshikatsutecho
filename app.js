@@ -1,11 +1,16 @@
 const pages = {
-  profiles: { title: "推し一覧", add: "推しを登録", item: "推し", label: "名前", symbol: "✿", empty: "お気に入りの推しを登録しましょう。" },
-  events: { title: "これからの予定", add: "予定を追加", item: "予定", label: "予定名", symbol: "◇", empty: "ライブや発売日などの予定を残しましょう。" },
-  memories: { title: "思い出", add: "思い出を追加", item: "思い出", label: "タイトル", symbol: "♡", empty: "会えた日や心に残った出来事を記録しましょう。" },
+  profiles: { title: "推し一覧", add: "推しを登録", item: "推し", label: "名前", symbol: "♥", empty: "お気に入りの推しを登録しましょう。" },
+  events: { title: "予定カレンダー", add: "予定を追加", item: "予定", label: "予定名", symbol: "✦", empty: "ライブや発売日などの予定を残しましょう。" },
+  memories: { title: "思い出", add: "思い出を追加", item: "思い出", label: "タイトル", symbol: "✿", empty: "会えた日や心に残った出来事を記録しましょう。" },
 };
 
 const storageKey = "oshikatsutecho.v1";
 const entries = document.querySelector("#entries");
+const calendar = document.querySelector("#calendar");
+const calendarDays = document.querySelector("#calendar-days");
+const now = new Date();
+const monthFormat = new Intl.DateTimeFormat("ja-JP", { year: "numeric", month: "long" });
+let month = new Date(now.getFullYear(), now.getMonth(), 1);
 const addButton = document.querySelector("#add");
 const notice = document.querySelector("#notice");
 const editor = document.querySelector("#editor");
@@ -42,17 +47,60 @@ try {
   errorMessage(notice, "保存済みの記録を読み込めませんでした。");
 }
 
+function renderCalendar() {
+  document.querySelector("#calendar-title").textContent = monthFormat.format(month);
+  const year = month.getFullYear();
+  const monthIndex = month.getMonth();
+  const offset = (month.getDay() + 6) % 7;
+  const lastDay = new Date(month);
+  lastDay.setMonth(monthIndex + 1, 0);
+  const days = lastDay.getDate();
+  const counts = new Map();
+  for (const { date } of state.events) {
+    counts.set(date, (counts.get(date) ?? 0) + 1);
+  }
+
+  const cells = document.createDocumentFragment();
+  for (let i = 0; i < offset; i++) cells.append(document.createElement("span"));
+  for (let day = 1; day <= days; day++) {
+    const date = [String(year).padStart(4, "0"), monthIndex + 1, day]
+      .map(part => String(part).padStart(2, "0")).join("-");
+    const count = counts.get(date) ?? 0;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = day;
+    button.dataset.date = date;
+    button.setAttribute("aria-label", `${monthIndex + 1}月${day}日、予定${count}件。予定を追加`);
+    if (count) button.classList.add("has-events");
+    if (year === now.getFullYear() && monthIndex === now.getMonth() && day === now.getDate()) {
+      button.setAttribute("aria-current", "date");
+    }
+    button.addEventListener("click", () => openEditor(undefined, date));
+    cells.append(button);
+  }
+  calendarDays.replaceChildren(cells);
+}
+
+function changeMonth(delta) {
+  month.setMonth(month.getMonth() + delta);
+  renderCalendar();
+}
+
 function render() {
   const config = pages[page];
   document.querySelector("#page-title").textContent = config.title;
   addButton.textContent = "＋ " + config.add;
-  document.querySelectorAll("[data-page]").forEach(button => {
+  document.querySelectorAll("nav [data-page]").forEach(button => {
     button.setAttribute("aria-pressed", button.dataset.page === page);
   });
+
+  calendar.hidden = page !== "events";
+  if (page === "events") renderCalendar();
 
   const records = [...state[page]];
   if (page === "events") records.sort((a, b) => a.date.localeCompare(b.date));
   if (page === "memories") records.sort((a, b) => b.date.localeCompare(a.date));
+  entries.dataset.page = page;
   entries.replaceChildren();
   if (!records.length) {
     const empty = document.createElement("p");
@@ -84,7 +132,7 @@ function render() {
   }
 }
 
-function openEditor(record) {
+function openEditor(record, date = "") {
   selectedId = record?.id;
   const config = pages[page];
   const isProfile = page === "profiles";
@@ -103,6 +151,7 @@ function openEditor(record) {
   for (const key of ["name", "date", "group", "profile", "notes"]) {
     fields.namedItem(key).value = record?.[key] ?? "";
   }
+  if (date) fields.date.value = date;
   errorMessage(document.querySelector("#editor-error"), "");
   editorDialog.showModal();
   fields.namedItem("name").focus();
@@ -117,6 +166,8 @@ document.querySelectorAll("[data-page]").forEach(button => {
 document.querySelectorAll("[data-close]").forEach(button => {
   button.addEventListener("click", () => button.closest("dialog").close());
 });
+document.querySelector("#previous-month").addEventListener("click", () => changeMonth(-1));
+document.querySelector("#next-month").addEventListener("click", () => changeMonth(1));
 addButton.addEventListener("click", () => openEditor());
 
 editor.addEventListener("submit", event => {
@@ -140,6 +191,11 @@ editor.addEventListener("submit", event => {
     ? state[page].map(item => item.id === selectedId ? record : item)
     : [...state[page], record];
   if (save({ ...state, [page]: records }, error)) {
+    if (page === "events") {
+      const [year, eventMonth] = record.date.split("-").map(Number);
+      month = new Date(0);
+      month.setFullYear(year, eventMonth - 1, 1);
+    }
     editorDialog.close();
     render();
     addButton.focus();
