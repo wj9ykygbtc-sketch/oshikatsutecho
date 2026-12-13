@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f6ef">
+  <title>推し活手帳</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap brand"><span aria-hidden="true">✿</span> 推し活手帳</div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div>
+        <h1>推し活手帳</h1>
+        <p>会える日も、会えた日も。</p>
+      </div>
+      <div class="flowers" aria-hidden="true">✿<span>✿</span></div>
+    </div>
+
+    <nav aria-label="手帳のページ">
+      <button type="button" data-page="profiles" aria-pressed="true">推し</button>
+      <button type="button" data-page="events" aria-pressed="false">予定</button>
+      <button type="button" data-page="memories" aria-pressed="false">思い出</button>
+    </nav>
+
+    <section aria-labelledby="page-title">
+      <div class="section-heading">
+        <h2 id="page-title">推し一覧</h2>
+        <button type="button" id="add" class="primary">＋ 推しを登録</button>
+      </div>
+      <p id="notice" role="status" hidden></p>
+      <div id="entries"></div>
+    </section>
+    <footer>記録はこのブラウザに保存されます。</footer>
+  </main>
+
+  <dialog aria-labelledby="editor-title">
+    <form id="editor">
+      <h2 id="editor-title"></h2>
+      <label><span id="name-label"></span><input name="name" required maxlength="80"></label>
+      <label id="date-field">日付<input name="date" type="date"></label>
+      <label id="group-field">グループ・肩書き<input name="group" maxlength="80"></label>
+      <label id="profile-field">推し<select name="profile"></select></label>
+      <label>メモ<textarea name="notes" rows="4" maxlength="2000"></textarea></label>
+      <p id="editor-error" role="alert" hidden></p>
+      <div class="actions">
+        <button type="button" data-close>キャンセル</button>
+        <button class="primary" type="submit">保存する</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="delete-dialog" aria-labelledby="delete-title">
+    <form id="delete-form">
+      <h2 id="delete-title">この記録を削除しますか？</h2>
+      <p id="delete-name"></p>
+      <p id="delete-error" role="alert" hidden></p>
+      <div class="actions">
+        <button type="button" data-close>キャンセル</button>
+        <button class="danger" type="submit">削除する</button>
+      </div>
+    </form>
+  </dialog>
+
+  <template id="entry">
+    <article class="entry">
+      <div class="stamp" aria-hidden="true"></div>
+      <div class="entry-body"><h3></h3><p class="details"></p><p class="notes"></p></div>
+      <div class="entry-actions">
+        <button type="button" data-edit>編集</button>
+        <button type="button" data-delete>削除</button>
+      </div>
+    </article>
+  </template>
+</body>
+</html>
