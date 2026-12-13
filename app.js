@@ -1,3 +1,5 @@
+import { showDecorationPage } from "./decorations.js";
+
 const pages = {
   profiles: { title: "推し一覧", add: "推しを登録", item: "推し", label: "名前", symbol: "♥", empty: "お気に入りの推しを登録しましょう。" },
   events: { title: "予定カレンダー", add: "予定を追加", item: "予定", label: "予定名", symbol: "✦", empty: "ライブや発売日などの予定を残しましょう。" },
@@ -94,6 +96,7 @@ function render() {
     button.setAttribute("aria-pressed", button.dataset.page === page);
   });
 
+  showDecorationPage(page);
   calendar.hidden = page !== "events";
   if (page === "events") renderCalendar();
 

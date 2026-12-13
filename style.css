@@ -316,3 +316,82 @@ textarea { resize: vertical; }
   color: var(--berry);
   font-size: .62rem;
 }
+
+.decorations {
+  margin-top: 1.7rem;
+  border: 1px solid var(--line);
+  border-radius: 1.2rem;
+  padding: clamp(.75rem, 3vw, 1.25rem);
+  background: var(--paper);
+  box-shadow: var(--lift);
+}
+.decoration-heading, .decoration-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+.decoration-tools { display: flex; gap: .4rem; flex-wrap: wrap; }
+.decoration-tools button, #remove-decoration {
+  padding-inline: .65rem;
+  font-size: .86rem;
+}
+#open-stickers { background: #f2e7ff; color: #613893; }
+#add-photo { background: #fce3f1; color: #70234e; }
+#sticker-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin-top: .65rem;
+}
+#sticker-picker button { padding: 0; width: 44px; font-size: 1.3rem; }
+#decoration-help, #decoration-status { font-size: .82rem; color: var(--muted); }
+#decoration-help { margin: .65rem 0 .5rem; }
+#decoration-paper {
+  position: relative;
+  min-height: 17rem;
+  border: 1px solid var(--line);
+  border-radius: .8rem;
+  background-color: #fffafd;
+  background-image: linear-gradient(#f3e1ef 1px, transparent 1px), linear-gradient(90deg, #f3e1ef 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+.decoration-footer { margin-top: .45rem; }
+.decoration-item {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform: translate(calc(-1 * var(--x)), calc(-1 * var(--y)));
+  touch-action: none;
+  user-select: none;
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  padding: 0;
+  background: transparent;
+  border-color: transparent;
+  font-size: 2.15rem;
+  line-height: 1;
+  cursor: grab;
+}
+.decoration-item:hover { border-color: var(--line); }
+.decoration-item:active { cursor: grabbing; }
+.decoration-item[aria-pressed="true"] { z-index: 1; outline: 2px dashed var(--berry); outline-offset: -2px; }
+.decoration-photo {
+  width: clamp(4.4rem, 23vw, 7rem);
+  height: auto;
+  padding: .22rem .22rem .65rem;
+  border: 1px solid #ecd0e0;
+  border-radius: .25rem;
+  background: white;
+  box-shadow: 1px 3px 5px #3d244233;
+}
+.decoration-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: #fff8fc;
+}

@@ -49,6 +49,23 @@
       </section>
       <div id="entries"></div>
     </section>
+    <section class="decorations" aria-labelledby="decoration-title">
+      <div class="decoration-heading">
+        <h2 id="decoration-title">デコページ</h2>
+        <div class="decoration-tools">
+          <button type="button" id="open-stickers" aria-expanded="false" aria-controls="sticker-picker">✦ ステッカー</button>
+          <button type="button" id="add-photo">＋ 写真</button>
+          <input id="photo-file" type="file" accept="image/*" hidden>
+        </div>
+      </div>
+      <div id="sticker-picker" role="group" aria-label="ステッカーを選ぶ" hidden></div>
+      <p id="decoration-help">貼ったアイテムはドラッグや矢印キーで動かせます。</p>
+      <div id="decoration-paper" role="group" aria-label="デコ用の方眼紙" aria-describedby="decoration-help"></div>
+      <div class="decoration-footer">
+        <p id="decoration-status" role="status"></p>
+        <button type="button" id="remove-decoration" hidden>選んだアイテムを外す</button>
+      </div>
+    </section>
     <footer>記録はこのブラウザに保存されます。</footer>
   </main>
 
